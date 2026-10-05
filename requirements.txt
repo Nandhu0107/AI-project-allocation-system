@@ -1,0 +1,6 @@
+pandas
+torch
+transformers
+sentence-transformers
+chromadb
+watchdog
