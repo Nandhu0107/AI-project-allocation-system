@@ -31,14 +31,14 @@ def save_meta(meta):
 meta = load_meta()
 
 # --- LOAD MODELS ---
-print(f"🔹 Loading models on {DEVICE.upper()} ...")
+print(f"Loading models on {DEVICE.upper()} ...")
 embedding_model = SentenceTransformer("intfloat/e5-base-v2", device=DEVICE)
 summarizer = pipeline(
     "summarization",
     model="facebook/bart-base",
     device=0 if DEVICE == "cuda" else -1
 )
-print("✅ Models ready.\n")
+print("Models ready.\n")
 
 # --- FAST HASH FUNCTION ---
 def row_hash(row):
@@ -121,12 +121,12 @@ if __name__ == "__main__":
     observer = Observer()
     observer.schedule(CSVHandler(), path=EXCEL_FOLDER, recursive=False)
     observer.start()
-    print(f"🚀 GPU RAG Sync Service running on {DEVICE.upper()}")
+    print(f"GPU RAG Sync Service running on {DEVICE.upper()}")
 
     try:
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
         observer.stop()
-        print("🛑 Stopping service...")
+        print("Stopping service...")
     observer.join()
